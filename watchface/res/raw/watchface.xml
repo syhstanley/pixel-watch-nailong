@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Nailong Pixel Watch Face — v2.3 (WFF v2)
+  Nailong Pixel Watch Face — v2.4 (WFF v2)
+  - Battery: sprite animations play once per wake/tap (no infinite loop),
+    tilt/badge Transform animations run at 15fps, tilt glide shortened to 0.6s
   - Pixel-aligned Pixel Watch "Utility" layout with DM Sans Bold (SIL OFL)
   - Dynamic Nailong Size selector in Watch Face Editor:
     Small (0.85x), Medium (1x), Large (1.35x), XL (1.65x), Giant (2x, default), Hidden
@@ -47,13 +49,13 @@
 
                     <Group name="nailongBehindMover" x="249" y="83" width="120" height="120" pivotX="0.5" pivotY="0.5">
                         <Transform target="x" value="165 + (([ACCELEROMETER_ANGLE_X] &gt; 25 || [ACCELEROMETER_ANGLE_X] &lt; -25 || [ACCELEROMETER_ANGLE_Y] &gt; 25 || [ACCELEROMETER_ANGLE_Y] &lt; -25) ? (([ACCELEROMETER_ANGLE_X] &gt; 25 ? 1 : ([ACCELEROMETER_ANGLE_X] &lt; -25 ? -1 : 0)) * ((([ACCELEROMETER_ANGLE_X] &gt; 25 || [ACCELEROMETER_ANGLE_X] &lt; -25) &amp;&amp; ([ACCELEROMETER_ANGLE_Y] &gt; 25 || [ACCELEROMETER_ANGLE_Y] &lt; -25)) ? ([CONFIGURATION.nailongSize] == &quot;small&quot; ? 107 : ([CONFIGURATION.nailongSize] == &quot;medium&quot; ? 102 : ([CONFIGURATION.nailongSize] == &quot;large&quot; ? 92 : ([CONFIGURATION.nailongSize] == &quot;xl&quot; ? 82 : 72)))) : ([CONFIGURATION.nailongSize] == &quot;small&quot; ? 152 : ([CONFIGURATION.nailongSize] == &quot;medium&quot; ? 144 : ([CONFIGURATION.nailongSize] == &quot;large&quot; ? 130 : ([CONFIGURATION.nailongSize] == &quot;xl&quot; ? 116 : 102)))))) : (([CONFIGURATION.nailongHome] == &quot;top_right&quot; ? 116 : ([CONFIGURATION.nailongHome] == &quot;top_left&quot; ? -116 : 0)) * ([CONFIGURATION.nailongSize] == &quot;giant&quot; ? 0.72 : ([CONFIGURATION.nailongSize] == &quot;xl&quot; ? 0.84 : ([CONFIGURATION.nailongSize] == &quot;large&quot; ? 0.92 : 1.0)))))">
-                            <Animation duration="1.3" interpolation="LINEAR" fps="30" />
+                            <Animation duration="0.6" interpolation="LINEAR" fps="15" />
                         </Transform>
                         <Transform target="y" value="165 + (([ACCELEROMETER_ANGLE_X] &gt; 25 || [ACCELEROMETER_ANGLE_X] &lt; -25 || [ACCELEROMETER_ANGLE_Y] &gt; 25 || [ACCELEROMETER_ANGLE_Y] &lt; -25) ? (([ACCELEROMETER_ANGLE_Y] &gt; 25 ? 1 : ([ACCELEROMETER_ANGLE_Y] &lt; -25 ? -1 : 0)) * ((([ACCELEROMETER_ANGLE_X] &gt; 25 || [ACCELEROMETER_ANGLE_X] &lt; -25) &amp;&amp; ([ACCELEROMETER_ANGLE_Y] &gt; 25 || [ACCELEROMETER_ANGLE_Y] &lt; -25)) ? ([CONFIGURATION.nailongSize] == &quot;small&quot; ? 107 : ([CONFIGURATION.nailongSize] == &quot;medium&quot; ? 102 : ([CONFIGURATION.nailongSize] == &quot;large&quot; ? 92 : ([CONFIGURATION.nailongSize] == &quot;xl&quot; ? 82 : 72)))) : ([CONFIGURATION.nailongSize] == &quot;small&quot; ? 152 : ([CONFIGURATION.nailongSize] == &quot;medium&quot; ? 144 : ([CONFIGURATION.nailongSize] == &quot;large&quot; ? 130 : ([CONFIGURATION.nailongSize] == &quot;xl&quot; ? 116 : 102)))))) : (([CONFIGURATION.nailongHome] == &quot;bottom&quot; ? 142 : ([CONFIGURATION.nailongHome] == &quot;center&quot; ? 0 : -114)) * ([CONFIGURATION.nailongSize] == &quot;giant&quot; ? 0.72 : ([CONFIGURATION.nailongSize] == &quot;xl&quot; ? 0.84 : ([CONFIGURATION.nailongSize] == &quot;large&quot; ? 0.92 : 1.0)))))">
-                            <Animation duration="1.3" interpolation="LINEAR" fps="30" />
+                            <Animation duration="0.6" interpolation="LINEAR" fps="15" />
                         </Transform>
                         <Transform target="angle" value="([ACCELEROMETER_ANGLE_X] &gt; 25 ? 8 : ([ACCELEROMETER_ANGLE_X] &lt; -25 ? -8 : 0))">
-                            <Animation duration="0.35" interpolation="EASE_OUT" fps="30" />
+                            <Animation duration="0.35" interpolation="EASE_OUT" fps="15" />
                         </Transform>
                         <Transform target="scaleX" value="([CONFIGURATION.nailongSize] == &quot;small&quot; ? 0.85 : ([CONFIGURATION.nailongSize] == &quot;medium&quot; ? 1.0 : ([CONFIGURATION.nailongSize] == &quot;large&quot; ? 1.35 : ([CONFIGURATION.nailongSize] == &quot;xl&quot; ? 1.65 : ([CONFIGURATION.nailongSize] == &quot;off&quot; ? 0.0 : 2.0)))))" />
                         <Transform target="scaleY" value="([CONFIGURATION.nailongSize] == &quot;small&quot; ? 0.85 : ([CONFIGURATION.nailongSize] == &quot;medium&quot; ? 1.0 : ([CONFIGURATION.nailongSize] == &quot;large&quot; ? 1.35 : ([CONFIGURATION.nailongSize] == &quot;xl&quot; ? 1.65 : ([CONFIGURATION.nailongSize] == &quot;off&quot; ? 0.0 : 2.0)))))" />
@@ -70,7 +72,7 @@
 
                             <Compare expression="steepTopRightBehind">
                                 <PartAnimatedImage x="14" y="14" width="92" height="92" name="nlBehindTopRight">
-                                    <AnimationController play="ON_VISIBLE" repeat="TRUE" />
+                                    <AnimationController play="ON_VISIBLE" repeat="FALSE" afterPlaying="FIRST_FRAME" />
                                     <AnimatedImage resource="nailong_top_right_anim" format="WEBP" thumbnail="nailong_top_right_thumb" />
                                     <Thumbnail resource="nailong_top_right_thumb" />
                                 </PartAnimatedImage>
@@ -78,7 +80,7 @@
 
                             <Compare expression="steepTopLeftBehind">
                                 <PartAnimatedImage x="14" y="14" width="92" height="92" name="nlBehindTopLeft">
-                                    <AnimationController play="ON_VISIBLE" repeat="TRUE" />
+                                    <AnimationController play="ON_VISIBLE" repeat="FALSE" afterPlaying="FIRST_FRAME" />
                                     <AnimatedImage resource="nailong_top_left_anim" format="WEBP" thumbnail="nailong_top_left_thumb" />
                                     <Thumbnail resource="nailong_top_left_thumb" />
                                 </PartAnimatedImage>
@@ -86,7 +88,7 @@
 
                             <Compare expression="runLeftBehind">
                                 <PartAnimatedImage x="14" y="14" width="92" height="92" name="nlBehindRunLeft">
-                                    <AnimationController play="ON_VISIBLE" repeat="TRUE" />
+                                    <AnimationController play="ON_VISIBLE" repeat="FALSE" afterPlaying="FIRST_FRAME" />
                                     <AnimatedImage resource="nailong_run_left_anim" format="WEBP" thumbnail="nailong_run_left_thumb" />
                                     <Thumbnail resource="nailong_run_left_thumb" />
                                 </PartAnimatedImage>
@@ -94,7 +96,7 @@
 
                             <Compare expression="runRightBehind">
                                 <PartAnimatedImage x="14" y="14" width="92" height="92" name="nlBehindRunRight">
-                                    <AnimationController play="ON_VISIBLE" repeat="TRUE" />
+                                    <AnimationController play="ON_VISIBLE" repeat="FALSE" afterPlaying="FIRST_FRAME" />
                                     <AnimatedImage resource="nailong_run_right_anim" format="WEBP" thumbnail="nailong_run_right_thumb" />
                                     <Thumbnail resource="nailong_run_right_thumb" />
                                 </PartAnimatedImage>
@@ -102,7 +104,7 @@
 
                             <Compare expression="holdNotifFlatBehind">
                                 <PartAnimatedImage x="14" y="14" width="92" height="92" name="nlBehindHoldNotif">
-                                    <AnimationController play="ON_VISIBLE" repeat="TRUE" delayRepeat="0.8" />
+                                    <AnimationController play="ON_VISIBLE" repeat="FALSE" afterPlaying="FIRST_FRAME" />
                                     <AnimatedImage resource="nailong_wave_anim" format="WEBP" thumbnail="nailong_wave_thumb" />
                                     <Thumbnail resource="nailong_wave_thumb" />
                                 </PartAnimatedImage>
@@ -110,7 +112,7 @@
 
                             <Default>
                                 <PartAnimatedImage x="14" y="14" width="92" height="92" name="nlBehindIdle">
-                                    <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" delayRepeat="0.3" />
+                                    <AnimationController play="ON_VISIBLE TAP" repeat="FALSE" afterPlaying="FIRST_FRAME" />
                                     <AnimatedImages change="TAP">
                                         <AnimatedImage resource="nailong_idle_anim" format="WEBP" thumbnail="nailong_idle_thumb" />
                                         <AnimatedImage resource="nailong_check_anim" format="WEBP" thumbnail="nailong_check_thumb" />
@@ -130,10 +132,10 @@
                             <Compare expression="hasNotifBehind">
                                 <Group name="nlBehindNotifBadge" x="6" y="22" width="30" height="30" pivotX="0.5" pivotY="0.5">
                                     <Transform target="x" value="([ACCELEROMETER_ANGLE_X] &gt; 25 ? 84 : 6)">
-                                        <Animation duration="0.25" interpolation="EASE_OUT" fps="30" />
+                                        <Animation duration="0.25" interpolation="EASE_OUT" fps="15" />
                                     </Transform>
                                     <Transform target="y" value="(([ACCELEROMETER_ANGLE_Y] &lt; -25 &amp;&amp; ([ACCELEROMETER_ANGLE_X] &gt; 25 || [ACCELEROMETER_ANGLE_X] &lt; -25)) ? 14 : (([ACCELEROMETER_ANGLE_X] &gt; 25 || [ACCELEROMETER_ANGLE_X] &lt; -25 || [ACCELEROMETER_ANGLE_Y] &gt; 25 || [ACCELEROMETER_ANGLE_Y] &lt; -25) ? 28 : 22))">
-                                        <Animation duration="0.25" interpolation="EASE_OUT" fps="30" />
+                                        <Animation duration="0.25" interpolation="EASE_OUT" fps="15" />
                                     </Transform>
                                     <Transform target="scaleX" value="([CONFIGURATION.nailongSize] == &quot;giant&quot; ? 0.62 : ([CONFIGURATION.nailongSize] == &quot;xl&quot; ? 0.72 : ([CONFIGURATION.nailongSize] == &quot;large&quot; ? 0.85 : 1.0)))" />
                                     <Transform target="scaleY" value="([CONFIGURATION.nailongSize] == &quot;giant&quot; ? 0.62 : ([CONFIGURATION.nailongSize] == &quot;xl&quot; ? 0.72 : ([CONFIGURATION.nailongSize] == &quot;large&quot; ? 0.85 : 1.0)))" />
@@ -309,13 +311,13 @@
 
                     <Group name="nailongFrontMover" x="249" y="83" width="120" height="120" pivotX="0.5" pivotY="0.5">
                         <Transform target="x" value="165 + (([ACCELEROMETER_ANGLE_X] &gt; 25 || [ACCELEROMETER_ANGLE_X] &lt; -25 || [ACCELEROMETER_ANGLE_Y] &gt; 25 || [ACCELEROMETER_ANGLE_Y] &lt; -25) ? (([ACCELEROMETER_ANGLE_X] &gt; 25 ? 1 : ([ACCELEROMETER_ANGLE_X] &lt; -25 ? -1 : 0)) * ((([ACCELEROMETER_ANGLE_X] &gt; 25 || [ACCELEROMETER_ANGLE_X] &lt; -25) &amp;&amp; ([ACCELEROMETER_ANGLE_Y] &gt; 25 || [ACCELEROMETER_ANGLE_Y] &lt; -25)) ? ([CONFIGURATION.nailongSize] == &quot;small&quot; ? 107 : ([CONFIGURATION.nailongSize] == &quot;medium&quot; ? 102 : ([CONFIGURATION.nailongSize] == &quot;large&quot; ? 92 : ([CONFIGURATION.nailongSize] == &quot;xl&quot; ? 82 : 72)))) : ([CONFIGURATION.nailongSize] == &quot;small&quot; ? 152 : ([CONFIGURATION.nailongSize] == &quot;medium&quot; ? 144 : ([CONFIGURATION.nailongSize] == &quot;large&quot; ? 130 : ([CONFIGURATION.nailongSize] == &quot;xl&quot; ? 116 : 102)))))) : (([CONFIGURATION.nailongHome] == &quot;top_right&quot; ? 116 : ([CONFIGURATION.nailongHome] == &quot;top_left&quot; ? -116 : 0)) * ([CONFIGURATION.nailongSize] == &quot;giant&quot; ? 0.72 : ([CONFIGURATION.nailongSize] == &quot;xl&quot; ? 0.84 : ([CONFIGURATION.nailongSize] == &quot;large&quot; ? 0.92 : 1.0)))))">
-                            <Animation duration="1.3" interpolation="LINEAR" fps="30" />
+                            <Animation duration="0.6" interpolation="LINEAR" fps="15" />
                         </Transform>
                         <Transform target="y" value="165 + (([ACCELEROMETER_ANGLE_X] &gt; 25 || [ACCELEROMETER_ANGLE_X] &lt; -25 || [ACCELEROMETER_ANGLE_Y] &gt; 25 || [ACCELEROMETER_ANGLE_Y] &lt; -25) ? (([ACCELEROMETER_ANGLE_Y] &gt; 25 ? 1 : ([ACCELEROMETER_ANGLE_Y] &lt; -25 ? -1 : 0)) * ((([ACCELEROMETER_ANGLE_X] &gt; 25 || [ACCELEROMETER_ANGLE_X] &lt; -25) &amp;&amp; ([ACCELEROMETER_ANGLE_Y] &gt; 25 || [ACCELEROMETER_ANGLE_Y] &lt; -25)) ? ([CONFIGURATION.nailongSize] == &quot;small&quot; ? 107 : ([CONFIGURATION.nailongSize] == &quot;medium&quot; ? 102 : ([CONFIGURATION.nailongSize] == &quot;large&quot; ? 92 : ([CONFIGURATION.nailongSize] == &quot;xl&quot; ? 82 : 72)))) : ([CONFIGURATION.nailongSize] == &quot;small&quot; ? 152 : ([CONFIGURATION.nailongSize] == &quot;medium&quot; ? 144 : ([CONFIGURATION.nailongSize] == &quot;large&quot; ? 130 : ([CONFIGURATION.nailongSize] == &quot;xl&quot; ? 116 : 102)))))) : (([CONFIGURATION.nailongHome] == &quot;bottom&quot; ? 142 : ([CONFIGURATION.nailongHome] == &quot;center&quot; ? 0 : -114)) * ([CONFIGURATION.nailongSize] == &quot;giant&quot; ? 0.72 : ([CONFIGURATION.nailongSize] == &quot;xl&quot; ? 0.84 : ([CONFIGURATION.nailongSize] == &quot;large&quot; ? 0.92 : 1.0)))))">
-                            <Animation duration="1.3" interpolation="LINEAR" fps="30" />
+                            <Animation duration="0.6" interpolation="LINEAR" fps="15" />
                         </Transform>
                         <Transform target="angle" value="([ACCELEROMETER_ANGLE_X] &gt; 25 ? 8 : ([ACCELEROMETER_ANGLE_X] &lt; -25 ? -8 : 0))">
-                            <Animation duration="0.35" interpolation="EASE_OUT" fps="30" />
+                            <Animation duration="0.35" interpolation="EASE_OUT" fps="15" />
                         </Transform>
                         <Transform target="scaleX" value="([CONFIGURATION.nailongSize] == &quot;small&quot; ? 0.85 : ([CONFIGURATION.nailongSize] == &quot;medium&quot; ? 1.0 : ([CONFIGURATION.nailongSize] == &quot;large&quot; ? 1.35 : ([CONFIGURATION.nailongSize] == &quot;xl&quot; ? 1.65 : ([CONFIGURATION.nailongSize] == &quot;off&quot; ? 0.0 : 2.0)))))" />
                         <Transform target="scaleY" value="([CONFIGURATION.nailongSize] == &quot;small&quot; ? 0.85 : ([CONFIGURATION.nailongSize] == &quot;medium&quot; ? 1.0 : ([CONFIGURATION.nailongSize] == &quot;large&quot; ? 1.35 : ([CONFIGURATION.nailongSize] == &quot;xl&quot; ? 1.65 : ([CONFIGURATION.nailongSize] == &quot;off&quot; ? 0.0 : 2.0)))))" />
@@ -332,7 +334,7 @@
 
                             <Compare expression="steepTopRightFront">
                                 <PartAnimatedImage x="14" y="14" width="92" height="92" name="nlFrontTopRight">
-                                    <AnimationController play="ON_VISIBLE" repeat="TRUE" />
+                                    <AnimationController play="ON_VISIBLE" repeat="FALSE" afterPlaying="FIRST_FRAME" />
                                     <AnimatedImage resource="nailong_top_right_anim" format="WEBP" thumbnail="nailong_top_right_thumb" />
                                     <Thumbnail resource="nailong_top_right_thumb" />
                                 </PartAnimatedImage>
@@ -340,7 +342,7 @@
 
                             <Compare expression="steepTopLeftFront">
                                 <PartAnimatedImage x="14" y="14" width="92" height="92" name="nlFrontTopLeft">
-                                    <AnimationController play="ON_VISIBLE" repeat="TRUE" />
+                                    <AnimationController play="ON_VISIBLE" repeat="FALSE" afterPlaying="FIRST_FRAME" />
                                     <AnimatedImage resource="nailong_top_left_anim" format="WEBP" thumbnail="nailong_top_left_thumb" />
                                     <Thumbnail resource="nailong_top_left_thumb" />
                                 </PartAnimatedImage>
@@ -348,7 +350,7 @@
 
                             <Compare expression="runLeftFront">
                                 <PartAnimatedImage x="14" y="14" width="92" height="92" name="nlFrontRunLeft">
-                                    <AnimationController play="ON_VISIBLE" repeat="TRUE" />
+                                    <AnimationController play="ON_VISIBLE" repeat="FALSE" afterPlaying="FIRST_FRAME" />
                                     <AnimatedImage resource="nailong_run_left_anim" format="WEBP" thumbnail="nailong_run_left_thumb" />
                                     <Thumbnail resource="nailong_run_left_thumb" />
                                 </PartAnimatedImage>
@@ -356,7 +358,7 @@
 
                             <Compare expression="runRightFront">
                                 <PartAnimatedImage x="14" y="14" width="92" height="92" name="nlFrontRunRight">
-                                    <AnimationController play="ON_VISIBLE" repeat="TRUE" />
+                                    <AnimationController play="ON_VISIBLE" repeat="FALSE" afterPlaying="FIRST_FRAME" />
                                     <AnimatedImage resource="nailong_run_right_anim" format="WEBP" thumbnail="nailong_run_right_thumb" />
                                     <Thumbnail resource="nailong_run_right_thumb" />
                                 </PartAnimatedImage>
@@ -364,7 +366,7 @@
 
                             <Compare expression="holdNotifFlatFront">
                                 <PartAnimatedImage x="14" y="14" width="92" height="92" name="nlFrontHoldNotif">
-                                    <AnimationController play="ON_VISIBLE" repeat="TRUE" delayRepeat="0.8" />
+                                    <AnimationController play="ON_VISIBLE" repeat="FALSE" afterPlaying="FIRST_FRAME" />
                                     <AnimatedImage resource="nailong_wave_anim" format="WEBP" thumbnail="nailong_wave_thumb" />
                                     <Thumbnail resource="nailong_wave_thumb" />
                                 </PartAnimatedImage>
@@ -372,7 +374,7 @@
 
                             <Default>
                                 <PartAnimatedImage x="14" y="14" width="92" height="92" name="nlFrontIdle">
-                                    <AnimationController play="ON_VISIBLE TAP" repeat="TRUE" delayRepeat="0.3" />
+                                    <AnimationController play="ON_VISIBLE TAP" repeat="FALSE" afterPlaying="FIRST_FRAME" />
                                     <AnimatedImages change="TAP">
                                         <AnimatedImage resource="nailong_idle_anim" format="WEBP" thumbnail="nailong_idle_thumb" />
                                         <AnimatedImage resource="nailong_check_anim" format="WEBP" thumbnail="nailong_check_thumb" />
@@ -392,10 +394,10 @@
                             <Compare expression="hasNotifFront">
                                 <Group name="nlFrontNotifBadge" x="6" y="22" width="30" height="30" pivotX="0.5" pivotY="0.5">
                                     <Transform target="x" value="([ACCELEROMETER_ANGLE_X] &gt; 25 ? 84 : 6)">
-                                        <Animation duration="0.25" interpolation="EASE_OUT" fps="30" />
+                                        <Animation duration="0.25" interpolation="EASE_OUT" fps="15" />
                                     </Transform>
                                     <Transform target="y" value="(([ACCELEROMETER_ANGLE_Y] &lt; -25 &amp;&amp; ([ACCELEROMETER_ANGLE_X] &gt; 25 || [ACCELEROMETER_ANGLE_X] &lt; -25)) ? 14 : (([ACCELEROMETER_ANGLE_X] &gt; 25 || [ACCELEROMETER_ANGLE_X] &lt; -25 || [ACCELEROMETER_ANGLE_Y] &gt; 25 || [ACCELEROMETER_ANGLE_Y] &lt; -25) ? 28 : 22))">
-                                        <Animation duration="0.25" interpolation="EASE_OUT" fps="30" />
+                                        <Animation duration="0.25" interpolation="EASE_OUT" fps="15" />
                                     </Transform>
                                     <Transform target="scaleX" value="([CONFIGURATION.nailongSize] == &quot;giant&quot; ? 0.62 : ([CONFIGURATION.nailongSize] == &quot;xl&quot; ? 0.72 : ([CONFIGURATION.nailongSize] == &quot;large&quot; ? 0.85 : 1.0)))" />
                                     <Transform target="scaleY" value="([CONFIGURATION.nailongSize] == &quot;giant&quot; ? 0.62 : ([CONFIGURATION.nailongSize] == &quot;xl&quot; ? 0.72 : ([CONFIGURATION.nailongSize] == &quot;large&quot; ? 0.85 : 1.0)))" />
